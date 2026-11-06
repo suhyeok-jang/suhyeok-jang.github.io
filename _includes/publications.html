@@ -28,7 +28,7 @@
       <p class="pub-venue">{{ paper.venue }}{% if paper.venue2 %}<br>{{ paper.venue2 }}{% endif %}</p>
       <div class="pub-btns">
         {% if paper.paper_pdf %}<a class="pill" href="{{ paper.paper_pdf }}" target="_blank" rel="noopener"><i class="fa fa-file-pdf-o" aria-hidden="true"></i>Paper</a>{% endif %}
-        {% if paper.arxiv %}<a class="pill" href="{{ paper.arxiv }}" target="_blank" rel="noopener"><i class="fa fa-file-text-o" aria-hidden="true"></i>Arxiv</a>{% endif %}
+        {% if paper.arxiv %}<a class="pill" href="{{ paper.arxiv }}" target="_blank" rel="noopener"><i class="fa fa-file-text-o" aria-hidden="true"></i>arXiv</a>{% endif %}
         {% if paper.slides %}<a class="pill" href="{{ paper.slides }}" target="_blank" rel="noopener"><i class="fa fa-desktop" aria-hidden="true"></i>Slides</a>{% endif %}
         {% if paper.website %}<a class="pill" href="{{ paper.website }}" target="_blank" rel="noopener"><i class="fa fa-globe" aria-hidden="true"></i>Website</a>{% endif %}
         {% if paper.poster %}<a class="pill" href="{{ paper.poster }}" target="_blank" rel="noopener"><i class="fa fa-picture-o" aria-hidden="true"></i>Poster</a>{% endif %}
