@@ -32,7 +32,7 @@ papers:
     thumbnail: "/assets/publications/fred_arxiv2026/fred_overview.png"
 
   - title: "[T1] RLDX-1: A Dexterity-First Foundation Model for Robot Hands"
-    authors: "<a href='https://kingdy2002.github.io/'>Dongyoung Kim§</a>, <a href='https://huiwon-jang.github.io/'>Huiwon Jang§</a>, <a href='https://myungkyukoo.github.io/'>Myungkyu Koo†</a>, <b><u>Suhyeok Jang†</u></b>, <a href='https://scholar.google.com/citations?user='>Taeyoung Kim†</a>, et al., <a href='https://alinlab.kaist.ac.kr/shin.html'>Jinwoo Shin§</a>"
+    authors: "<a href='https://kingdy2002.github.io/'>Dongyoung Kim§</a>, <a href='https://huiwon-jang.github.io/'>Huiwon Jang§</a>, <a href='https://myungkyukoo.github.io/'>Myungkyu Koo†</a>, <b><u>Suhyeok Jang†</u></b>, Taeyoung Kim†, et al., <a href='https://alinlab.kaist.ac.kr/shin.html'>Jinwoo Shin§</a>"
     venue: "<a href='https://www.rlwrld.ai/ko'>RLWRLD</a> Technical Report, 2026"
     paper_pdf: "https://arxiv.org/pdf/2605.03269"
     arxiv: "https://arxiv.org/abs/2605.03269"
