@@ -2,131 +2,55 @@
 layout: default
 ---
 <!-- ========== About ========== -->
-<div class="docs-section" id="about">
-  <h4>About</h4>
+<section id="about">
+  <h2 class="sec">About</h2>
+  <div class="bio">
     <p>
     I am an M.S./Ph.D. student at <a href="https://alinlab.kaist.ac.kr/index.html">Algorithmic Intelligence Laboratory (ALIN-LAB)</a>, advised by Prof. <a href="https://alinlab.kaist.ac.kr/shin.html">Jinwoo Shin</a>. 
     I received my B.S. in Industrial and Management Engineering at <a href="https://www.korea.ac.kr/sites/ko/index.do">Korea University</a> in 2024. 
     My recent research interests lie in robot learning and video generative models, especially in generating synthetic robot data through video models and in action-grounded world models. Previously, I worked on test-time scaling for Vision-Language-Action models (VLAs) and on adversarial robustness for image classification.
     </p>
-</div>
+  </div>
+</section>
 
-<!-- ========== PUBLICATIONS ========== -->
-<div class="docs-section" id="publications">
-  <h4>Publications</h4>
-  <p class="publication-note">
-    (*: Equal contribution, †: Project Leads, §: Research Leads, C: Conference, J: Journal, W: Workshop, T: Technical Report, P: Preprint).
-  </p>
-
-  <div class="tab-content">
-    <div class="tab-pane active">
-      {% for paper in site.data.publications.papers %}
-        <div class="paper">
-          <div class="row">
-            {% if paper.thumbnail %}
-              <div class="four columns">
-                <img class="u-max-full-width" style="border-radius: 1rem;" src="{{ paper.thumbnail | prepend: site.baseurl }}" alt="{{ paper.title }} thumbnail">
-              </div>
-            {% endif %}
-
-            <div class="{% if paper.thumbnail %}eight columns{% else %}twelve columns{% endif %}">
-              <p class="title"><b>{{ paper.title }}</b></p>
-              <p>{{ paper.authors }}</p>
-              <p><i>{{ paper.venue }}</i></p>
-              {% if paper.venue2 %}
-                <p><i>{{ paper.venue2 }}</i></p>
-              {% endif %}
-              <div class="paper-buttons">
-                {% if paper.paper_pdf %}
-                  <a class="button" href="{{ paper.paper_pdf | prepend: site.baseurl }}" target="_blank">Paper</a>
-                {% endif %}
-
-                {% if paper.arxiv %}
-                  <a class="button" href="{{ paper.arxiv | prepend: site.baseurl }}" target="_blank">Arxiv</a>
-                {% endif %}
-
-                {% if paper.slides %}
-                  <a class="button" href="{{ paper.slides | prepend: site.baseurl }}" target="_blank">Slides</a>
-                {% endif %}
-
-                {% if paper.website %}
-                  <a class="button" href="{{ paper.website | prepend: site.baseurl }}" target="_blank">Website</a>
-                {% endif %}
-
-                {% if paper.poster %}
-                  <a class="button" href="{{ paper.poster | prepend: site.baseurl }}" target="_blank">Poster</a>
-                {% endif %}
-
-                {% if paper.video %}
-                  <a class="button" href="{{ paper.video }}" target="_blank">Video</a>
-                {% endif %}
-
-                {% if paper.code %}
-                  <a class="button" href="{{ paper.code }}" target="_blank">Code</a>
-                {% endif %}
-
-                {% if paper.data %}
-                  <a class="button" href="{{ paper.data }}" target="_blank">Data</a>
-                {% endif %}
-              </div>
-            </div>
-          </div> 
-        </div> 
-      {% endfor %}
-    </div> 
-  </div> 
-</div> 
+<!-- ========== Publications ========== -->
+<section id="publications">
+  <h2 class="sec">Publications</h2>
+  <p class="legend">(*: Equal contribution, †: Project Leads, §: Research Leads, C: Conference, J: Journal, W: Workshop, T: Technical Report, P: Preprint).</p>
+  {% include publications.html %}
+</section>
 
 <!-- ========== Education ========== -->
-<div class="docs-section" id="education">
-  <h4>Education</h4>
-  {% for edu in site.data.education.educations %}
-    <div class="paper">
-      <p class="title">
-        <b>{{ edu.place }}</b>
-        <b style="float:right;">{{ edu.time }}</b>
-      </p>
-      <p>{{ edu.title }}</p>
-    </div>
-  {% endfor %}
-</div>
+<section id="education">
+  <h2 class="sec">Education</h2>
+  {% include timeline.html items=site.data.education.educations %}
+</section>
 
 <!-- ========== Experience ========== -->
-<div class="docs-section" id="experience">
-  <h4>Experience</h4>
-  {% for exp in site.data.experience.experiences %}
-    <div class="paper">
-      <p class="title">
-        <b>{{ exp.place }}</b>
-        <b style="float:right;">{{ exp.time }}</b>
-      </p>
-      <p>{{ exp.title | safe }}</p>
-    </div>
-  {% endfor %}
-</div>
+<section id="experience">
+  <h2 class="sec">Experience</h2>
+  {% include timeline.html items=site.data.experience.experiences %}
+</section>
 
 <!-- ========== Academic Services ========== -->
-<div class="docs-section" id="services">
-  <h4>Academic Services</h4>
+<section id="services">
+  <h2 class="sec">Academic Services</h2>
+  <ul class="rows">
   {% for service in site.data.academic_services.services %}
-    <div class="paper">
-      <p class="title"><b>{{ service.role }}</b>, {{ service.venues }}</p>
-    </div>
+    <li><span><b>{{ service.role }}</b>, {{ service.venues }}</span></li>
   {% endfor %}
-</div>
-
+  </ul>
+</section>
 
 <!-- ========== Honors & Awards ========== -->
-<div class="docs-section" id="honors">
-  <h4>Honors & Awards</h4>
+<section id="honors">
+  <h2 class="sec">Honors &amp; Awards</h2>
+  <ul class="rows">
   {% for award in site.data.honor.honor-award %}
-    <div class="paper">
-      <p class="title">
-        <b>{{ award.place }}</b>, {{ award.title }} <b style="float:right;">{{ award.time }}</b>
-      </p>
-    </div>
+    <li><span><b>{{ award.place }}</b>, {{ award.title }}</span><span class="when">{{ award.time }}</span></li>
   {% endfor %}
-</div>
+  </ul>
+</section>
 
 <!-- ========== Invited Talks ========== -->
 <!-- <div class="docs-section" id="talks">
