@@ -37,7 +37,7 @@
         {% if paper.data %}<a class="pill" href="{{ paper.data }}" target="_blank" rel="noopener"><i class="fa fa-database" aria-hidden="true"></i>Data</a>{% endif %}
         {% if paper.checkpoint %}<a class="pill" href="{{ paper.checkpoint }}" target="_blank" rel="noopener"><i class="fa fa-cube" aria-hidden="true"></i>Checkpoints</a>{% endif %}
         {% if paper.demo %}<a class="pill" href="{{ paper.demo }}" target="_blank" rel="noopener"><i class="fa fa-play-circle" aria-hidden="true"></i>Demo</a>{% endif %}
-        {% if paper.x %}<a class="pill" href="{{ paper.x }}" target="_blank" rel="noopener"><i class="fa fa-twitter" aria-hidden="true"></i>X</a>{% endif %}
+        {% if paper.x %}<a class="pill" href="{{ paper.x }}" target="_blank" rel="noopener">{% include icon-x.html %}X</a>{% endif %}
       </div>
     </div>
   </article>
