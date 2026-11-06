@@ -1,0 +1,45 @@
+{% comment %}
+  One entry per paper in _data/publications.yaml.
+  "[C1] Title" is shown as a "C1" badge plus the title; the venue badge
+  ("ICLR 2026") uses the abbreviation in parentheses in `venue`, or the paper type.
+  Optional fields: `badge` replaces the venue badge text, `highlight` adds a badge
+  such as "Oral", and checkpoint / demo / x add buttons.
+{% endcomment %}
+<div class="pubs">
+{% for paper in site.data.publications.papers %}
+  {% assign tparts = paper.title | split: '] ' %}
+  {% if tparts.size > 1 %}{% assign pcode = tparts[0] | remove: '[' %}{% assign ptitle = tparts[1] %}{% else %}{% assign pcode = '' %}{% assign ptitle = paper.title %}{% endif %}
+  {% assign ptype = pcode | slice: 0, 1 %}
+  {% assign vparts = paper.venue | strip_html | split: '(' %}
+  {% if vparts.size > 1 %}{% assign vabbr = vparts[1] | split: ')' | first %}
+  {% elsif ptype == 'T' %}{% assign vabbr = 'Tech Report' %}
+  {% elsif ptype == 'P' %}{% assign vabbr = 'Preprint' %}
+  {% elsif ptype == 'W' %}{% assign vabbr = 'Workshop' %}
+  {% else %}{% assign vabbr = '' %}{% endif %}
+  {% assign vyear = paper.venue | strip_html | split: ', ' | last | strip %}
+  {% if paper.badge %}{% assign vlabel = paper.badge %}{% elsif vabbr != '' %}{% assign vlabel = vabbr | append: ' ' | append: vyear %}{% else %}{% assign vlabel = '' %}{% endif %}
+  {% assign plink = paper.website | default: paper.arxiv | default: paper.paper_pdf %}
+  <article class="pub">
+    {% if paper.thumbnail %}<a class="pub-img" href="{{ plink }}" target="_blank" rel="noopener"><img src="{{ paper.thumbnail | prepend: site.baseurl }}" alt="{{ ptitle }} thumbnail" loading="lazy"></a>{% endif %}
+    <div class="pub-body">
+      <div class="pub-badges">{% if pcode != '' %}<span class="badge code">{{ pcode }}</span>{% endif %}{% if vlabel != '' %}<span class="badge t-{{ ptype }}">{{ vlabel }}</span>{% endif %}{% if paper.highlight %}<span class="badge hl"><i class="fa fa-star" aria-hidden="true"></i>{{ paper.highlight }}</span>{% endif %}</div>
+      <h3 class="pub-title">{{ ptitle }}</h3>
+      <p class="pub-authors">{{ paper.authors }}</p>
+      <p class="pub-venue">{{ paper.venue }}{% if paper.venue2 %}<br>{{ paper.venue2 }}{% endif %}</p>
+      <div class="pub-btns">
+        {% if paper.paper_pdf %}<a class="pill" href="{{ paper.paper_pdf }}" target="_blank" rel="noopener"><i class="fa fa-file-pdf-o" aria-hidden="true"></i>Paper</a>{% endif %}
+        {% if paper.arxiv %}<a class="pill" href="{{ paper.arxiv }}" target="_blank" rel="noopener"><i class="fa fa-file-text-o" aria-hidden="true"></i>Arxiv</a>{% endif %}
+        {% if paper.slides %}<a class="pill" href="{{ paper.slides }}" target="_blank" rel="noopener"><i class="fa fa-desktop" aria-hidden="true"></i>Slides</a>{% endif %}
+        {% if paper.website %}<a class="pill" href="{{ paper.website }}" target="_blank" rel="noopener"><i class="fa fa-globe" aria-hidden="true"></i>Website</a>{% endif %}
+        {% if paper.poster %}<a class="pill" href="{{ paper.poster }}" target="_blank" rel="noopener"><i class="fa fa-picture-o" aria-hidden="true"></i>Poster</a>{% endif %}
+        {% if paper.video %}<a class="pill" href="{{ paper.video }}" target="_blank" rel="noopener"><i class="fa fa-youtube-play" aria-hidden="true"></i>Video</a>{% endif %}
+        {% if paper.code %}<a class="pill" href="{{ paper.code }}" target="_blank" rel="noopener"><i class="fa fa-github" aria-hidden="true"></i>Code</a>{% endif %}
+        {% if paper.data %}<a class="pill" href="{{ paper.data }}" target="_blank" rel="noopener"><i class="fa fa-database" aria-hidden="true"></i>Data</a>{% endif %}
+        {% if paper.checkpoint %}<a class="pill" href="{{ paper.checkpoint }}" target="_blank" rel="noopener"><i class="fa fa-cube" aria-hidden="true"></i>Checkpoints</a>{% endif %}
+        {% if paper.demo %}<a class="pill" href="{{ paper.demo }}" target="_blank" rel="noopener"><i class="fa fa-play-circle" aria-hidden="true"></i>Demo</a>{% endif %}
+        {% if paper.x %}<a class="pill" href="{{ paper.x }}" target="_blank" rel="noopener"><i class="fa fa-twitter" aria-hidden="true"></i>X</a>{% endif %}
+      </div>
+    </div>
+  </article>
+{% endfor %}
+</div>
