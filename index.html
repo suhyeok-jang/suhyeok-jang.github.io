@@ -61,28 +61,27 @@ layout: default
   </ul>
 </section>
 
+<!-- ========== Invited Talks ========== -->
+<section id="talks">
+  <h2 class="sec">Invited Talks</h2>
+  <ul class="rows">
+  {% for talk in site.data.talks.talks %}
+    <li class="talk">
+      <b>{{ talk.title }}</b>
+      {% for ev in talk.events %}
+      <span class="talk-at">{% if ev.url %}<a href="{{ ev.url }}" target="_blank" rel="noopener">{{ ev.name }}</a>{% else %}{{ ev.name }}{% endif %}<span class="talk-when">{{ ev.time }}</span></span>
+      {% endfor %}
+    </li>
+  {% endfor %}
+  </ul>
+</section>
+
 <!-- ========== Honors & Awards ========== -->
 <section id="honors">
   <h2 class="sec">Honors &amp; Awards</h2>
   <ul class="rows">
   {% for award in site.data.honor.honor-award %}
-    <li><span><b>{{ award.place }}</b>, {{ award.title }}</span><span class="when">{{ award.time }}</span></li>
+    <li><span><b>{{ award.place }}</b>, {{ award.title }}</span>{% if award.time %}<span class="when">{{ award.time }}</span>{% endif %}</li>
   {% endfor %}
   </ul>
 </section>
-
-<!-- ========== Invited Talks ========== -->
-<!-- <div class="docs-section" id="talks">
-  <h4>Invited Talks</h4>
-        <div class="paper">
-          <p class="title"><b>Modality-Agnostic Self-Supervised Learning with Meta-Learned Masked Auto-Encoder</b></p>
-          <p>Samsung Electronics Device Solution (DS)<b style="float:right;">Oct. 2024</b></p>
-          <p>Samsung AI Forum (SAIF) 2023<b style="float:right;">Nov. 2023</b></p>
-          <p>Samsung Advanced Institue of Technology (SAIT)<b style="float:right;">Jun. 2023</b></p>
-        </div>
-        <div class="paper">
-          <p class="title"><b>Unsupervised Meta-learning via Few-shot Pseudo-supervised Contrastive Learning</b></p>
-          <p>International Conference on Learning Representations (ICLR)<b style="float:right;">May. 2023</b></p>
-        </div>
-</div> -->
-
