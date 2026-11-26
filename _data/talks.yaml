@@ -1,0 +1,6 @@
+talks:
+  - title: "Self-Distilling Future Video Representations for World Action Models"
+    events:
+      - name: "NVIDIA Robotics Day at KAIST"
+        url: "https://events.nvidia.com/NVIDIA-Robotics-Day-at-KAIST"
+        time: "Nov. 2026"

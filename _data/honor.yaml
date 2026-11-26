@@ -1,4 +1,8 @@
 honor-award:
+  - place: "Top Reviewer"
+    title: "NeurIPS'26"
+    category: "award"
+
   - place: "1st Award in the 2023 K-Data Science Hackathon"
     time: "Nov. 2023"
     title: "Ministry of Science and ICT"

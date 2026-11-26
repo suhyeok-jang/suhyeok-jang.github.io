@@ -116,6 +116,11 @@ main section { padding-bottom: 46px; }
 /* ---------- services / honors ---------- */
 .rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .rows li { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 12px 16px; border-radius: 14px; background: var(--bg-soft); font-size: 14.5px; }
+/* invited talks: bold talk title, then each event (not bold) with its date on the right */
+.rows li.talk { flex-direction: column; align-items: stretch; gap: 4px; }
+.talk-at { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; color: var(--muted); }
+.talk-at a { font-weight: 400; }
+.talk-when { white-space: nowrap; }
 
 /* ---------- footer ---------- */
 .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; color: var(--muted); font-size: 13px; padding: 28px 0 40px; margin-top: 24px; border-top: 1px solid var(--line); }
