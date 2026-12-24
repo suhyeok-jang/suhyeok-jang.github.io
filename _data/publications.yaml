@@ -9,6 +9,15 @@ papers:
     website: "https://seungkukim.github.io/robocurate/"
     thumbnail: "/assets/publications/robocurate_arxiv2026/robocurate_overview_v2.jpg"
 
+  - title: "[P3] Video KV Cache Compression via Coverage-Aware Selection"
+    authors: "<a href='https://kwkimonline.github.io/'>Kunwoong Kim</a>, <a href='https://thejb.ai/'>JB Kim</a>, <b><u>Suhyeok Jang</u></b>, <a href='https://woominsong.github.io/'>Woomin Song</a>, <a href='https://sihyun.me/'>Sihyun Yu</a>, <a href='https://choidae1.github.io/'>Daewon Choi</a>, <a href='https://alinlab.kaist.ac.kr/shin.html'>Jinwoo Shin</a>"
+    venue: "arXiv, 2026"
+    paper_pdf: "https://arxiv.org/pdf/2612.31482"
+    arxiv: "https://arxiv.org/abs/2612.31482"
+    website: "https://kwkimonline.github.io/cask/"
+    code: "https://github.com/kwkimonline/cask"
+    thumbnail: "/assets/publications/cask_arxiv2026/cask_overview.png"
+
   - title: "[P2] Synthesizing Dexterous Robot Demonstrations from Human Videos via Virtual Try-On"
     authors: "<a href='https://ryan-seungyong-lee.github.io/'>Seungyong Lee</a>, <b><u>Suhyeok Jang</u></b>, <a href='https://eurominyoung186.github.io/'>Minyoung Kim</a>, <a href='https://alinlab.kaist.ac.kr/shin.html'>Jinwoo Shin</a>"
     venue: "arXiv, 2026"
